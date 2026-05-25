@@ -1,0 +1,63 @@
+{
+  "name": "Bracket",
+  "type": "object",
+  "properties": {
+    "bracket_title": {
+      "type": "string",
+      "description": "Display name shown on the leaderboard"
+    },
+    "participant_name": {
+      "type": "string",
+      "description": "Real name of the participant (private)"
+    },
+    "participant_email": {
+      "type": "string",
+      "description": "Email of the participant (private)"
+    },
+    "group_winners": {
+      "type": "object",
+      "description": "Predicted 1st, 2nd and 3rd place for each group"
+    },
+    "third_place_advancing": {
+      "type": "array",
+      "description": "Top 8 third-place teams chosen to advance to knockout round",
+      "items": {
+        "type": "string"
+      }
+    },
+    "knockout_picks": {
+      "type": "object",
+      "description": "Predicted winners for each knockout match"
+    },
+    "champion": {
+      "type": "string",
+      "description": "Predicted tournament winner"
+    },
+    "third_place_winner": {
+      "type": "string",
+      "description": "Predicted third place winner"
+    },
+    "total_score": {
+      "type": "number",
+      "default": 0,
+      "description": "Total points earned"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "locked"
+      ],
+      "default": "draft"
+    },
+    "paid": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the participant has paid their entry fee"
+    }
+  },
+  "required": [
+    "participant_name"
+  ]
+}

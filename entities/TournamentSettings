@@ -1,0 +1,81 @@
+{
+  "name": "TournamentSettings",
+  "type": "object",
+  "properties": {
+    "tournament_name": {
+      "type": "string",
+      "default": "2026 FIFA World Cup"
+    },
+    "submissions_open": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether bracket submissions are currently open"
+    },
+    "lock_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when brackets are locked"
+    },
+    "scoring_rules": {
+      "type": "object",
+      "description": "Points per correct pick",
+      "properties": {
+        "group_first": {
+          "type": "number",
+          "default": 3
+        },
+        "group_second": {
+          "type": "number",
+          "default": 2
+        },
+        "group_third": {
+          "type": "number",
+          "default": 1
+        },
+        "group_perfect_bonus": {
+          "type": "number",
+          "default": 1
+        },
+        "round_of_32": {
+          "type": "number",
+          "default": 2
+        },
+        "round_of_16": {
+          "type": "number",
+          "default": 3
+        },
+        "quarterfinal": {
+          "type": "number",
+          "default": 5
+        },
+        "semifinal": {
+          "type": "number",
+          "default": 8
+        },
+        "final": {
+          "type": "number",
+          "default": 10
+        },
+        "champion": {
+          "type": "number",
+          "default": 15
+        }
+      }
+    },
+    "actual_group_results": {
+      "type": "object",
+      "description": "Actual group stage results set by admin"
+    },
+    "actual_knockout_results": {
+      "type": "object",
+      "description": "Actual knockout round results set by admin"
+    },
+    "actual_champion": {
+      "type": "string",
+      "description": "Actual tournament winner"
+    }
+  },
+  "required": [
+    "tournament_name"
+  ]
+}

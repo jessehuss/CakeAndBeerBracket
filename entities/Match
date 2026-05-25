@@ -1,0 +1,64 @@
+{
+  "name": "Match",
+  "type": "object",
+  "properties": {
+    "round": {
+      "type": "string",
+      "enum": [
+        "group",
+        "round_of_32",
+        "round_of_16",
+        "quarterfinal",
+        "semifinal",
+        "third_place",
+        "final"
+      ],
+      "description": "Tournament round"
+    },
+    "match_number": {
+      "type": "number",
+      "description": "Unique match identifier number"
+    },
+    "group": {
+      "type": "string",
+      "description": "Group letter (A-L) for group stage matches"
+    },
+    "team_a": {
+      "type": "string",
+      "description": "First team name"
+    },
+    "team_b": {
+      "type": "string",
+      "description": "Second team name"
+    },
+    "score_a": {
+      "type": "number",
+      "description": "Team A score"
+    },
+    "score_b": {
+      "type": "number",
+      "description": "Team B score"
+    },
+    "winner": {
+      "type": "string",
+      "description": "Winning team name"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "upcoming",
+        "in_progress",
+        "completed"
+      ],
+      "default": "upcoming"
+    },
+    "match_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "round",
+    "match_number"
+  ]
+}
