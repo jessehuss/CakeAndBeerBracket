@@ -6,6 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DB_PATH = path.join(__dirname, "data", "db.json");
 
 const DEFAULT_DB = {
+  users: [],
   brackets: [],
   settings: [
     {
@@ -44,18 +45,37 @@ async function ensureDb() {
 export async function readDb() {
   await ensureDb();
   const raw = await fs.readFile(DB_PATH, "utf8");
-  return JSON.parse(raw);
+  const data = JSON.parse(raw);
+  if (!data.users) data.users = [];
+  if (!data.brackets) data.brackets = [];
+  if (!data.settings) data.settings = DEFAULT_DB.settings;
+  return data;
 }
 
 async function writeDb(data) {
-  const tmp = `${DB_PATH}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(data, null, 2));
-  await fs.rename(tmp, DB_PATH);
+  await fs.mkdir(path.dirname(DB_PATH), { recursive: true });
+  const content = JSON.stringify(data, null, 2);
+  const tmp = `${DB_PATH}.${process.pid}.tmp`;
+
+  await fs.writeFile(tmp, content, "utf8");
+  try {
+    await fs.rename(tmp, DB_PATH);
+  } catch {
+    // Windows can fail atomic rename if the target is locked; fall back to direct write
+    await fs.writeFile(DB_PATH, content, "utf8");
+    await fs.unlink(tmp).catch(() => {});
+  }
 }
 
+let writeLock = Promise.resolve();
+
 export async function updateDb(mutator) {
-  const data = await readDb();
-  const next = mutator(structuredClone(data));
-  await writeDb(next);
-  return next;
+  const run = writeLock.then(async () => {
+    const data = await readDb();
+    const next = mutator(structuredClone(data));
+    await writeDb(next);
+    return next;
+  });
+  writeLock = run.catch(() => {});
+  return run;
 }

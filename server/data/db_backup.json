@@ -1,0 +1,325 @@
+{
+  "brackets": [
+    {
+      "id": "e13e245e-d205-4bad-9a4b-9ca7ec545986",
+      "total_score": 0,
+      "status": "submitted",
+      "paid": true,
+      "created_date": "2026-05-25T16:27:18.582Z",
+      "updated_date": "2026-05-25T17:41:45.709Z",
+      "participant_name": "Jesse",
+      "bracket_title": "Test"
+    },
+    {
+      "id": "97613922-e253-4fdd-a068-74acf14d673e",
+      "total_score": 0,
+      "status": "submitted",
+      "paid": true,
+      "created_date": "2026-05-25T16:29:05.603Z",
+      "updated_date": "2026-05-25T17:41:45.709Z",
+      "bracket_title": "TESTY",
+      "participant_name": "JuicyHooooos",
+      "participant_email": "jesselhuss@gmail.com",
+      "group_winners": {
+        "A": {
+          "first": "Mexico",
+          "second": "South Korea",
+          "third": "Czech Republic"
+        },
+        "B": {
+          "first": "Canada",
+          "second": "Bosnia & Herzegovina",
+          "third": "Qatar"
+        },
+        "C": {
+          "first": "Brazil",
+          "second": "Morocco",
+          "third": "Haiti"
+        },
+        "D": {
+          "first": "USA",
+          "second": "Paraguay",
+          "third": "Australia"
+        },
+        "E": {
+          "first": "Germany",
+          "second": "Curaçao",
+          "third": "Ivory Coast"
+        },
+        "F": {
+          "first": "Netherlands",
+          "second": "Japan",
+          "third": "Sweden"
+        },
+        "G": {
+          "first": "Belgium",
+          "second": "Iran",
+          "third": "New Zealand"
+        },
+        "H": {
+          "first": "Spain",
+          "second": "Cape Verde",
+          "third": "Saudi Arabia"
+        },
+        "I": {
+          "first": "France",
+          "second": "Senegal",
+          "third": "Iraq"
+        },
+        "L": {
+          "first": "England",
+          "second": "Croatia",
+          "third": "Ghana"
+        },
+        "K": {
+          "first": "DR Congo",
+          "second": "Portugal",
+          "third": "Colombia"
+        },
+        "J": {
+          "first": "Argentina",
+          "second": "Algeria",
+          "third": "Jordan"
+        }
+      },
+      "third_place_advancing": [
+        "Czech Republic",
+        "Qatar",
+        "Haiti",
+        "Jordan",
+        "Colombia",
+        "Ghana",
+        "Ivory Coast",
+        "Iraq"
+      ],
+      "knockout_picks": {
+        "round_of_32": [
+          "Germany",
+          "France",
+          "Bosnia & Herzegovina",
+          "Morocco",
+          "Portugal",
+          "Algeria",
+          "USA",
+          "Czech Republic",
+          "Japan",
+          "Curaçao",
+          "Mexico",
+          "Ivory Coast",
+          "Argentina",
+          "Paraguay",
+          "Canada",
+          "DR Congo"
+        ],
+        "round_of_16": [
+          "France",
+          "Bosnia & Herzegovina",
+          "Portugal",
+          "Czech Republic",
+          "Japan",
+          "Ivory Coast",
+          "Paraguay",
+          "Canada"
+        ],
+        "quarterfinal": [
+          "France",
+          "Portugal",
+          "Ivory Coast",
+          "Canada"
+        ],
+        "semifinal": [
+          "France",
+          "Canada"
+        ]
+      },
+      "champion": "Canada",
+      "third_place_winner": "Ivory Coast"
+    },
+    {
+      "bracket_title": "Test Pool",
+      "participant_name": "Admin User",
+      "id": "c4892473-a9ec-4b8e-93fe-1f7a5b4d3c8a",
+      "user_id": "fc45aa0d-479f-4175-bef7-794199e196ae",
+      "total_score": 0,
+      "status": "draft",
+      "paid": false,
+      "created_date": "2026-05-25T17:41:45.698Z",
+      "updated_date": "2026-05-25T17:41:45.709Z",
+      "participant_email": "admin@test.com",
+      "group_winners": {},
+      "third_place_advancing": [],
+      "knockout_picks": {},
+      "champion": "",
+      "third_place_winner": ""
+    },
+    {
+      "bracket_title": "Test Jesse",
+      "participant_name": "Jesse",
+      "participant_email": "jesselhuss@gmail.com",
+      "group_winners": {
+        "A": {
+          "first": "Mexico",
+          "second": "South Africa",
+          "third": "South Korea"
+        },
+        "B": {
+          "first": "Canada",
+          "second": "Bosnia & Herzegovina",
+          "third": "Qatar"
+        },
+        "C": {
+          "first": "Brazil",
+          "second": "Morocco",
+          "third": "Haiti"
+        },
+        "D": {
+          "first": "USA",
+          "second": "Paraguay",
+          "third": "Australia"
+        },
+        "E": {
+          "first": "Germany",
+          "second": "Curaçao",
+          "third": "Ivory Coast"
+        },
+        "F": {
+          "first": "Netherlands",
+          "second": "Japan",
+          "third": "Sweden"
+        },
+        "G": {
+          "first": "Belgium",
+          "second": "Egypt",
+          "third": "Iran"
+        },
+        "H": {
+          "first": "Spain",
+          "second": "Cape Verde",
+          "third": "Saudi Arabia"
+        },
+        "I": {
+          "first": "France",
+          "second": "Senegal",
+          "third": "Iraq"
+        },
+        "J": {
+          "first": "Argentina",
+          "second": "Algeria",
+          "third": "Austria"
+        },
+        "K": {
+          "first": "Portugal",
+          "second": "DR Congo",
+          "third": "Uzbekistan"
+        },
+        "L": {
+          "first": "England",
+          "second": "Croatia",
+          "third": "Ghana"
+        }
+      },
+      "third_place_advancing": [
+        "Saudi Arabia",
+        "Iran",
+        "Sweden",
+        "Ivory Coast",
+        "Ghana",
+        "Uzbekistan",
+        "Haiti",
+        "Qatar"
+      ],
+      "knockout_picks": {
+        "round_of_32": [
+          "Germany",
+          "France",
+          "South Africa",
+          "Morocco",
+          "DR Congo",
+          "Spain",
+          "Qatar",
+          "South Korea",
+          "Japan",
+          "Curaçao",
+          "Saudi Arabia",
+          "England",
+          "Cape Verde",
+          "Paraguay",
+          "Canada",
+          "Portugal"
+        ],
+        "round_of_16": [
+          "Germany",
+          "South Africa",
+          "DR Congo",
+          "Qatar",
+          "Curaçao",
+          "England",
+          "Paraguay",
+          "Canada"
+        ],
+        "quarterfinal": [
+          "Germany",
+          "Qatar",
+          "England",
+          "Canada"
+        ],
+        "semifinal": [
+          "Germany",
+          "Canada"
+        ]
+      },
+      "champion": "Canada",
+      "third_place_winner": "England",
+      "status": "submitted",
+      "id": "bbea373f-870d-4423-9af2-8dafbc5f266b",
+      "user_id": "8ee1f053-21e8-4e3f-87aa-524f8c36f41b",
+      "total_score": 0,
+      "paid": false,
+      "created_date": "2026-05-25T17:54:28.287Z",
+      "updated_date": "2026-05-25T17:54:28.287Z"
+    }
+  ],
+  "settings": [
+    {
+      "id": "default",
+      "tournament_name": "2026 Cake & Beer World Cup Bracket Pool",
+      "submissions_open": true,
+      "scoring_rules": {
+        "group_first": 3,
+        "group_second": 2,
+        "group_third": 1,
+        "group_perfect_bonus": 1,
+        "round_of_32": 2,
+        "round_of_16": 3,
+        "quarterfinal": 5,
+        "semifinal": 8,
+        "final": 10,
+        "champion": 15
+      },
+      "actual_group_results": {},
+      "actual_knockout_results": {},
+      "actual_champion": "",
+      "created_date": "2026-05-25T16:27:03.427Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "fc45aa0d-479f-4175-bef7-794199e196ae",
+      "email": "admin@test.com",
+      "name": "Admin User",
+      "password_hash": "$2a$10$.YKdf..dz3s8fq1VEeIB4.Njg2ORNZq0UMSXhTHZ7D/mP9CNTe9ZG",
+      "google_id": null,
+      "role": "admin",
+      "created_date": "2026-05-25T17:41:45.644Z"
+    },
+    {
+      "id": "8ee1f053-21e8-4e3f-87aa-524f8c36f41b",
+      "email": "jesselhuss@gmail.com",
+      "name": "Jesse",
+      "password_hash": "$2a$10$c3DmQUTi9QxdDOO5CY6DSOMHreV.m/Gb3Fp1zKjmto2.rQSJ9wo6q",
+      "google_id": "101321449265004790111",
+      "role": "admin",
+      "created_date": "2026-05-25T17:50:48.141Z"
+    }
+  ]
+}

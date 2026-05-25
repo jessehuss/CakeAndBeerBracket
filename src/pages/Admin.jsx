@@ -1,6 +1,5 @@
 import db from "@/api/client";
 import { useState, useEffect } from "react";
-
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -11,7 +10,6 @@ import { Shield, Settings, Users, Swords, Loader2, RefreshCw, Save } from "lucid
 import GroupPicker from "@/components/bracket/GroupPicker";
 import AdminBracketList from "@/components/admin/AdminBracketList";
 import ScoringSettings from "@/components/admin/ScoringSettings";
-import { calculateScore } from "@/lib/worldCupData";
 
 export default function Admin() {
   const { toast } = useToast();
@@ -45,44 +43,50 @@ export default function Admin() {
       if (tournamentSettings) {
         return db.entities.TournamentSettings.update(tournamentSettings.id, data);
       }
-      return db.entities.TournamentSettings.create({ tournament_name: "2026 FIFA World Cup", ...data });
+      return db.entities.TournamentSettings.create({
+        tournament_name: "2026 FIFA World Cup",
+        ...data,
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["settings"] });
+      queryClient.invalidateQueries({ queryKey: ["settings-public"] });
       toast({ title: "Settings saved!" });
+    },
+    onError: (err) => {
+      toast({ title: "Save failed", description: err.message, variant: "destructive" });
     },
   });
 
   const recalcMutation = useMutation({
-    mutationFn: async () => {
-      const currentSettings = tournamentSettings || {};
-      for (const bracket of brackets) {
-        const score = calculateScore(bracket, currentSettings);
-        await db.entities.Bracket.update(bracket.id, { total_score: score });
-      }
-    },
-    onSuccess: () => {
+    mutationFn: () => db.admin.recalculateScores(),
+    onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: ["all-brackets"] });
       queryClient.invalidateQueries({ queryKey: ["brackets"] });
-      toast({ title: "Scores recalculated!" });
+      toast({ title: `Scores recalculated for ${result.updated} brackets` });
+    },
+    onError: (err) => {
+      toast({ title: "Recalculation failed", description: err.message, variant: "destructive" });
     },
   });
 
   const lockAllMutation = useMutation({
-    mutationFn: async () => {
-      for (const bracket of brackets.filter(b => b.status === "submitted")) {
-        await db.entities.Bracket.update(bracket.id, { status: "locked" });
-      }
-    },
-    onSuccess: () => {
+    mutationFn: () => db.admin.lockAllSubmitted(),
+    onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: ["all-brackets"] });
-      toast({ title: "All brackets locked!" });
+      toast({ title: `Locked ${result.locked} brackets` });
+    },
+    onError: (err) => {
+      toast({ title: "Lock failed", description: err.message, variant: "destructive" });
     },
   });
 
   const togglePaymentMutation = useMutation({
     mutationFn: async ({ id, paid }) => db.entities.Bracket.update(id, { paid }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["all-brackets"] }),
+    onError: (err) => {
+      toast({ title: "Update failed", description: err.message, variant: "destructive" });
+    },
   });
 
   if (loadingSettings) {
@@ -116,9 +120,7 @@ export default function Admin() {
           </TabsTrigger>
         </TabsList>
 
-        {/* ── Settings Tab ── */}
         <TabsContent value="settings" className="mt-6 space-y-6">
-          {/* General */}
           <div className="bg-card border border-border rounded-xl p-6 space-y-6 max-w-lg">
             <h3 className="font-semibold text-base">General</h3>
             <div className="flex items-center justify-between">
@@ -135,18 +137,30 @@ export default function Admin() {
               />
             </div>
             <div className="pt-4 border-t border-border space-y-3">
-              <Button variant="outline" className="w-full" onClick={() => lockAllMutation.mutate()} disabled={lockAllMutation.isPending}>
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => lockAllMutation.mutate()}
+                disabled={lockAllMutation.isPending}
+              >
                 {lockAllMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                 Lock All Submitted Brackets
               </Button>
-              <Button className="w-full" onClick={() => recalcMutation.mutate()} disabled={recalcMutation.isPending}>
-                {recalcMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <RefreshCw className="w-4 h-4 mr-2" />}
+              <Button
+                className="w-full"
+                onClick={() => recalcMutation.mutate()}
+                disabled={recalcMutation.isPending}
+              >
+                {recalcMutation.isPending ? (
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                ) : (
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                )}
                 Recalculate All Scores
               </Button>
             </div>
           </div>
 
-          {/* Scoring Rules */}
           <div className="bg-card border border-border rounded-xl p-6 max-w-lg space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-base">Scoring Rules</h3>
@@ -163,7 +177,6 @@ export default function Admin() {
           </div>
         </TabsContent>
 
-        {/* ── Results Tab ── */}
         <TabsContent value="results" className="mt-6 space-y-4">
           <div className="bg-card border border-border rounded-xl p-6">
             <div className="flex items-center justify-between mb-4">
@@ -176,18 +189,24 @@ export default function Admin() {
                 Save Results
               </Button>
             </div>
-            <GroupPicker groupWinners={actualGroupResults} onChange={setActualGroupResults} disabled={false} />
+            <GroupPicker
+              groupWinners={actualGroupResults}
+              onChange={setActualGroupResults}
+              disabled={false}
+            />
           </div>
         </TabsContent>
 
-        {/* ── Brackets Tab ── */}
         <TabsContent value="brackets" className="mt-6">
           {loadingBrackets ? (
             <div className="flex items-center justify-center py-10">
               <Loader2 className="w-6 h-6 animate-spin text-primary" />
             </div>
           ) : (
-            <AdminBracketList brackets={brackets} onTogglePayment={(id, paid) => togglePaymentMutation.mutate({ id, paid })} />
+            <AdminBracketList
+              brackets={brackets}
+              onTogglePayment={(id, paid) => togglePaymentMutation.mutate({ id, paid })}
+            />
           )}
         </TabsContent>
       </Tabs>

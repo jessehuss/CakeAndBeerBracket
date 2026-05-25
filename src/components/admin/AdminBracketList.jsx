@@ -64,9 +64,17 @@ export default function AdminBracketList({ brackets, onTogglePayment }) {
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <Link to={`/bracket/${bracket.id}`} className="text-muted-foreground hover:text-primary transition-colors">
-                    <ExternalLink className="w-4 h-4" />
-                  </Link>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to={`/admin/brackets/${bracket.id}/edit`}
+                      className="text-xs text-primary hover:underline"
+                    >
+                      Edit
+                    </Link>
+                    <Link to={`/bracket/${bracket.id}`} className="text-muted-foreground hover:text-primary transition-colors">
+                      <ExternalLink className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </td>
               </tr>
             )}
